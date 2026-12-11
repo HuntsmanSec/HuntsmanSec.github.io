@@ -14,6 +14,7 @@
   --cyan: #67e8f9;
   --amber: #f6d365;
   --rose: #fb7185;
+  --orange: #fb923c;
   --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
 }
 
@@ -1305,6 +1306,62 @@ pre {
 pre code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
+
+/* Inline code and key details in articles stand out in orange */
+.prose :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  border-radius: 4px;
+  background: rgba(251, 146, 60, 0.1);
+  color: var(--orange);
+  font-size: 0.92em;
+}
+
+.prose strong {
+  color: var(--orange);
+}
+
+/* Code blocks in articles */
+.prose div.highlighter-rouge,
+.prose pre {
+  margin: 1.2em 0;
+}
+
+.prose div.highlighter-rouge pre,
+.prose > pre {
+  border: 1px solid #2d3340;
+  border-radius: 8px;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-size: 13px;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+/* KQL, coloured like the Defender XDR / Sentinel dark query editor */
+.kql-block {
+  position: relative;
+}
+
+.kql-block::before {
+  content: "KQL";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: #858585;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.kql-keyword { color: #569cd6; }
+.kql-function { color: #dcdcaa; }
+.kql-table { color: #4ec9b0; }
+.kql-string { color: #ce9178; }
+.kql-number { color: #b5cea8; }
+.kql-comment { color: #6a9955; font-style: italic; }
+.kql-ident { color: #9cdcfe; }
+.kql-punct { color: #d4d4d4; }
 
 .site-footer {
   display: flex;
